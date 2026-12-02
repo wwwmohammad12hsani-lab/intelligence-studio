@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="مرکز تحلیل اخبار، راستی‌آزمایی و مستندسازی">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<title>استودیوی تحلیل اخبار</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div><div class="eyebrow">INTELLIGENCE STUDIO · نسخه اول</div><h1>مرکز فرماندهی</h1><p>تحلیل اخبار ایران و خاورمیانه · مستندسازی</p></div>
+  <button id="installBtn" class="ghost" hidden>نصب برنامه</button>
+</header>
+<main>
+  <section class="stats">
+    <article><span>پرونده‌ها</span><b id="caseCount">۰</b></article>
+    <article><span>خبرهای ثبت‌شده</span><b id="eventCount">۰</b></article>
+    <article><span>در انتظار بررسی</span><b id="reviewCount">۰</b></article>
+  </section>
+  <nav class="tabs" aria-label="بخش‌ها">
+    <button class="tab active" data-tab="home">نمای کلی</button><button class="tab" data-tab="news">اخبار</button><button class="tab" data-tab="cases">پرونده‌ها</button><button class="tab" data-tab="studio">استودیو</button><button class="tab" data-tab="settings">تنظیمات</button>
+  </nav>
+  <section id="home" class="panel active">
+    <div class="section-head"><div><h2>وضعیت امروز</h2><p>رویدادها را ثبت کن و منبع هر ادعا را نگه دار.</p></div><span class="pill" id="connection">حالت محلی</span></div>
+    <div class="feature-grid">
+      <button class="feature" data-go="news"><i>▤</i><b>ثبت و بررسی خبر</b><small>عنوان، منبع، تاریخ و توضیحات</small></button>
+      <button class="feature" data-go="cases"><i>⌘</i><b>پرونده تحلیلی</b><small>گروه‌بندی رویدادهای مرتبط</small></button>
+      <button class="feature" data-go="studio"><i>✦</i><b>ساخت سناریو</b><small>تبدیل پرونده به طرح مستند</small></button>
+      <button class="feature" data-go="settings"><i>⚙</i><b>اتصال سرور</b><small>تنظیم آدرس موتور مرکزی</small></button>
+    </div>
+    <h3>آخرین رویدادها</h3><div id="recent" class="list empty">هنوز خبری ثبت نشده است.</div>
+    <div class="notice"><b>یادآوری راستی‌آزمایی</b><p>تعداد بازنشر یا تکرار یک خبر، به‌تنهایی آن را تأیید نمی‌کند. برای هر ادعا منبع و شاهد مستقل ثبت کن.</p></div>
+  </section>
+  <section id="news" class="panel">
+    <div class="section-head"><div><h2>مرکز اخبار</h2><p>ثبت دستی خبر یا دریافت از RSS از طریق سرور.</p></div><button id="syncBtn" class="secondary">همگام‌سازی RSS</button></div>
+    <form id="eventForm" class="form">
+      <label>عنوان خبر<input id="title" required maxlength="220" placeholder="عنوان دقیق و بی‌طرفانه"></label>
+      <div class="two"><label>کشور / منطقه<input id="place" placeholder="مثلاً ایران، خلیج فارس"></label><label>دسته‌بندی<select id="category"><option>سیاست</option><option>اقتصاد</option><option>امنیت</option><option>نظامی</option><option>جامعه</option><option>تاریخ</option><option>سایر</option></select></label></div>
+      <label>لینک منبع<input id="source" type="url" placeholder="https://..."></label>
+      <label>خلاصه یا متن خبر<textarea id="summary" rows="3" placeholder="چه اتفاقی افتاده؟ فقط اطلاعات قابل استناد را بنویس."></textarea></label>
+      <div class="two"><label>تاریخ انتشار<input id="published" type="datetime-local"></label><label>وضعیت بررسی<select id="status"><option value="pending">در انتظار بررسی</option><option value="verified">دارای شواهد تأییدکننده</option><option value="disputed">دارای روایت متناقض</option><option value="unverified">تأییدنشده</option></select></label></div>
+      <button class="primary" type="submit">ذخیره خبر</button>
+    </form>
+    <div class="searchrow"><input id="searchNews" placeholder="جست‌وجو در خبرها..."><select id="filterStatus"><option value="all">همه وضعیت‌ها</option><option value="pending">در انتظار</option><option value="verified">دارای شواهد</option><option value="disputed">متناقض</option><option value="unverified">تأییدنشده</option></select></div>
+    <div id="newsList" class="list empty">خبری وجود ندارد.</div>
+  </section>
+  <section id="cases" class="panel">
+    <div class="section-head"><div><h2>پرونده‌های تحلیلی</h2><p>رویدادهای مرتبط را با انتخاب خودت به پرونده وصل کن.</p></div></div>
+    <form id="caseForm" class="form">
+      <label>عنوان پرونده<input id="caseTitle" required placeholder="مثلاً تحولات دیپلماتیک منطقه"></label>
+      <label>یادداشت تحلیلی<textarea id="caseNote" rows="3" placeholder="فرضیه‌ها را از واقعیت‌های تأییدشده جدا بنویس."></textarea></label>
+      <label>انتخاب خبرهای مرتبط<select id="caseEvents" multiple size="4"></select><small>برای انتخاب چند خبر، در گوشی روی هر مورد بزن و انتخاب را نگه دار.</small></label>
+      <button class="primary" type="submit">ساخت پرونده</button>
+    </form>
+    <div id="caseList" class="list empty">هنوز پرونده‌ای ایجاد نشده است.</div>
+  </section>
+  <section id="studio" class="panel">
+    <h2>استودیوی مستندسازی</h2><p>از یک پرونده، طرح اولیه ویدیو بساز. متن تولیدی، پیش‌نویس است و نیاز به بازبینی انسانی دارد.</p>
+    <label>انتخاب پرونده<select id="studioCase"></select></label>
+    <label>قالب خروجی<select id="format"><option value="short">یوتیوب شورت ۴۵ تا ۶۰ ثانیه</option><option value="long">مستند ۳ تا ۵ دقیقه</option><option value="report">گزارش تحلیلی</option></select></label>
+    <button id="makeScript" class="primary">تولید پیش‌نویس سناریو</button>
+    <label>پیش‌نویس سناریو<textarea id="script" rows="15" placeholder="سناریو اینجا ساخته می‌شود..."></textarea></label>
+    <div class="actions"><button id="copyScript" class="secondary">کپی متن</button><button id="downloadScript" class="secondary">ذخیره TXT</button></div>
+    <div class="notice"><b>شفافیت</b><p>این نسخه از قالب‌های داخلی استفاده می‌کند و هنوز به مدل زبانی آنلاین متصل نیست. اتصال هوش مصنوعی واقعی در مرحله بعد با کلید امن سمت سرور انجام می‌شود.</p></div>
+  </section>
+  <section id="settings" class="panel">
+    <h2>تنظیمات و اتصال سرور</h2><p>آدرس API سرور را وارد کن. اگر سرور نصب نشده باشد، برنامه در حالت محلی کار می‌کند.</p>
+    <form id="settingsForm" class="form">
+      <label>آدرس سرور API<input id="apiUrl" type="url" placeholder="https://your-domain.example"></label>
+      <label>آدرس‌های RSS (هر خط یک نشانی)<textarea id="feeds" rows="5" placeholder="https://example.com/rss"></textarea></label>
+      <button class="primary" type="submit">ذخیره تنظیمات</button>
+    </form>
+    <div class="actions"><button id="testServer" class="secondary">آزمایش اتصال</button><button id="exportData" class="secondary">پشتیبان JSON</button><label class="filebtn">بازیابی JSON<input id="importData" type="file" accept="application/json"></label></div>
+    <div id="settingsMsg" class="notice">داده‌های حالت محلی در همین گوشی ذخیره می‌شوند. برای همگام‌سازی چند دستگاه، سرور لازم است.</div>
+    <h3>وضعیت نسخه</h3><ul class="plain"><li>رابط فارسی و راست‌چین</li><li>ثبت خبر و پرونده در حافظه گوشی</li><li>قابلیت نصب به شکل PWA پس از میزبانی HTTPS</li><li>دریافت RSS و پایگاه داده دائمی با سرور همراه</li></ul>
+  </section>
+</main>
+<footer>نسخه ۱ · ابزار پژوهش و مستندسازی · داده نمونه‌ای در برنامه درج نشده است.</footer>
+<div id="toast" role="status" class="toast"></div>
+<script src="app.js"></script>
+</body></html>

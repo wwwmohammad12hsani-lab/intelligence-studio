@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: intelligence
+      POSTGRES_USER: intel
+      POSTGRES_PASSWORD: change-this-password
+    volumes: [pgdata:/var/lib/postgresql/data]
+    restart: unless-stopped
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://intel:change-this-password@db:5432/intelligence
+      CORS_ORIGINS: "*"
+    ports: ["8000:8000"]
+    depends_on: [db]
+    restart: unless-stopped
+volumes:
+  pgdata:
